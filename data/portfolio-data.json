@@ -1,0 +1,193 @@
+{
+  "brand": {
+    "wordmarkLeft": "PORT",
+    "wordmarkRight": "FOLIO",
+    "roleLeft": "ILLUSTRATOR",
+    "roleRight": "GRAPHIC DESIGNER",
+    "heroTagline": "Visual storyteller yang mengubah ide menjadi karya grafis, ilustrasi, dan identitas brand yang hidup.",
+    "avatarImage": "assets/hero-avatar.jpg",
+    "footerTitle": "Let's Create Something Cool.",
+    "footerSubtitle": "Terbuka untuk freelance, kolaborasi ilustrasi, identitas visual, dan proyek kreatif lainnya."
+  },
+  "intro": {
+    "greeting": "HELLO!",
+    "name": "Fadjri",
+    "bio": "Halo, aku seorang Graphic Designer dan Illustrator yang senang bereksperimen dengan tipografi, warna, dan storytelling visual. Aku percaya desain yang baik bukan hanya enak dipandang, tapi juga punya karakter dan terasa dekat.",
+    "profilePhoto": "assets/profile-photo.jpg",
+    "location": "Indonesia",
+    "contact": {
+      "phone": "+62 812-3456-7890",
+      "email": "halo@fadjri.design",
+      "instagram": "@fadjri.design",
+      "linkedin": "linkedin.com/in/fadjri"
+    },
+    "education": [
+      {
+        "school": "Politeknik Negeri Jakarta",
+        "major": "Desain Grafis",
+        "year": "2022 – Sekarang"
+      }
+    ],
+    "software": [
+      { "code": "Ai", "name": "Illustrator", "color": "#FF9A00" },
+      { "code": "Ps", "name": "Photoshop", "color": "#31A8FF" },
+      { "code": "Id", "name": "InDesign", "color": "#FF3366" },
+      { "code": "Fi", "name": "Figma", "color": "#A259FF" },
+      { "code": "Ae", "name": "After Effects", "color": "#9999FF" },
+      { "code": "Pr", "name": "Premiere Pro", "color": "#EA77FF" }
+    ],
+    "experience": [
+      {
+        "role": "Graphic Designer Intern",
+        "company": "Praktik Kerja Lapangan (PKL)",
+        "period": "2025",
+        "desc": "Merancang feed media sosial, konten promosi digital, dan materi kampanye visual sesuai brand guideline."
+      },
+      {
+        "role": "Freelance Illustrator & Designer",
+        "company": "Independent",
+        "period": "2023 – Sekarang",
+        "desc": "Mengerjakan ilustrasi karakter, label kemasan UMKM, cover buku, dan identitas visual untuk klien lokal."
+      },
+      {
+        "role": "Project Based Learning",
+        "company": "Kampus & Kolaborasi Tim",
+        "period": "2022 – 2024",
+        "desc": "Membangun konsep merchandise kampus, brand profile book, serta proyek editorial lintas divisi."
+      }
+    ]
+  },
+  "contents": [
+    { "num": "01", "title": "Ilustrasi", "target": "#illustration" },
+    { "num": "02", "title": "Tipografi", "target": "#typography" },
+    { "num": "03", "title": "Cover Buku", "target": "#book-cover" },
+    { "num": "04", "title": "Digital Imaging", "target": "#digital-imaging" },
+    { "num": "05", "title": "Projek Lainnya", "target": "#other-projects" }
+  ],
+  "illustrations": {
+    "title": "ILLUSTRATION",
+    "description": "Kumpulan eksplorasi ilustrasi karakter dan editorial dengan palet warna kontras yang playful, dipadukan tekstur grain tipis agar terasa hangat dan organik.",
+    "items": [
+      {
+        "title": "Sunset Cyclist",
+        "category": "Editorial Illustration",
+        "image": "assets/illus-grid.jpg",
+        "year": "2025"
+      },
+      {
+        "title": "Creative Ghost",
+        "category": "Mascot & Character",
+        "image": "assets/illus-character.jpg",
+        "year": "2025"
+      },
+      {
+        "title": "Noir Rider",
+        "category": "Vector Character",
+        "image": "assets/vector-art.jpg",
+        "year": "2024"
+      },
+      {
+        "title": "Brand Merch Art",
+        "category": "Identity Visual",
+        "image": "assets/merch-mockup.jpg",
+        "year": "2024"
+      }
+    ]
+  },
+  "typography": {
+    "title": "TIPOGRAFI",
+    "description": "Eksperimen lettering ekspresif dan komposisi huruf yang memadukan kontras tegas, humor lokal, dan nuansa poster modern.",
+    "posters": [
+      {
+        "kicker": "SEKARANG",
+        "main": "AJA!",
+        "sub": "Jangan Besok",
+        "theme": "cream"
+      },
+      {
+        "kicker": "AWALI PAGI DENGAN",
+        "main": "SARAPAN",
+        "sub": "Bukan Beban Pikiran",
+        "theme": "amber"
+      },
+      {
+        "kicker": "Kopi &",
+        "main": "OTAK",
+        "sub": "Ide Mengalir Pelan",
+        "theme": "dark"
+      },
+      {
+        "kicker": "TERUS",
+        "main": "MENYALA",
+        "sub": "Abangkuuu 🔥",
+        "theme": "teal"
+      }
+    ]
+  },
+  "bookCover": {
+    "title": "BOOK COVER",
+    "subtitle": "Editorial & Layout Series",
+    "description": "Perancangan seri sampul buku dengan pendekatan minimalis modern — fokus pada keseimbangan ruang kosong, hierarki tipografi, dan nuansa taktil matte.",
+    "image": "",
+    "tags": ["Editorial", "Typography", "Print Design"]
+  },
+  "digitalImaging": {
+    "title": "DIGITAL IMAGING",
+    "subtitle": "Photo Manipulation & Mood Lighting",
+    "description": "Eksplorasi compositing dan color grading sinematik yang menggabungkan elemen fotografi menjadi narasi visual atmosferik dengan kontras bayangan dalam dan cahaya hangat.",
+    "image": "assets/promo-design.jpg",
+    "tags": ["Photoshop", "Color Grading", "Compositing"]
+  },
+  "otherProjects": {
+    "title": "OTHER PROJECTS",
+    "description": "Berbagai proyek komersial dan akademik mulai dari desain merchandise, kemasan produk UMKM, feed media sosial, vector art, hingga konten promosi digital.",
+    "items": [
+      {
+        "id": "merch",
+        "category": "Merchandise",
+        "title": "Merchandise Kit",
+        "description": "Konsep merchandise kampus dan brand dengan pendekatan visual bersih: tote bag, mug keramik, notebook, stiker pack, dan pin enamel.",
+        "image": "assets/merch-mockup.jpg",
+        "tags": ["Branding", "Packaging", "Mockup"]
+      },
+      {
+        "id": "vector",
+        "category": "Vector Art",
+        "title": "Sleek Vector Series",
+        "description": "Ilustrasi vektor bertema otomotif dan karakter urban dengan shading cel tegas dan palet gelap futuristik.",
+        "image": "assets/vector-art.jpg",
+        "tags": ["Illustrator", "Vector", "Cel Shading"]
+      },
+      {
+        "id": "promo",
+        "category": "Promotional Content",
+        "title": "Gaming Gear Promo",
+        "description": "Seri poster dan konten promosi produk gaming dengan pencahayaan dramatis merah-obsidian yang menonjolkan detail produk.",
+        "image": "assets/promo-design.jpg",
+        "tags": ["Social Media", "Ads", "Art Direction"]
+      },
+      {
+        "id": "character",
+        "category": "Character & Mascot",
+        "title": "Editorial Mascot Pack",
+        "description": "Pengembangan karakter maskot yang ekspresif dan ramah untuk kebutuhan brand storytelling, stiker digital, dan kampanye visual.",
+        "image": "assets/illus-character.jpg",
+        "tags": ["Illustration", "Mascot", "Digital Art"]
+      }
+    ],
+    "feedShowcase": {
+      "handle": "@fadjri.design",
+      "category": "Feed Design",
+      "title": "Instagram Feed & Internship",
+      "description": "Pengembangan template grid Instagram yang konsisten, informatif, dan estetik untuk kebutuhan kampanye brand serta tugas magang.",
+      "posts": [
+        { "label": "TIPS", "color": "#1E3A4C" },
+        { "label": "NEW", "color": "#2D233B" },
+        { "label": "Q&A", "color": "#3A2C1D" },
+        { "label": "REEL", "color": "#1E2D24" },
+        { "label": "INFO", "color": "#2C1F26" },
+        { "label": "PROMO", "color": "#1A2536" }
+      ]
+    }
+  }
+}

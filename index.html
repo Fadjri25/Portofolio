@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fadjri — Portfolio Illustrator &amp; Graphic Designer</title>
+  <meta name="description" content="Portofolio pribadi Illustrator & Graphic Designer dengan tema hitam modern yang dinamis dan mudah diedit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle grain & ambient glow backdrop -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Top Floating Navigation -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Navigasi utama">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot"></span>
+        <span id="navBrandName">Fadjri</span>
+      </a>
+      <div class="nav-links">
+        <a href="#intro">Intro</a>
+        <a href="#content">Konten</a>
+        <a href="#illustration">Ilustrasi</a>
+        <a href="#typography">Tipografi</a>
+        <a href="#other-projects">Projek</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <button type="button" class="nav-edit-btn" id="openEditorNav" title="Edit isi portofolio">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Edit</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION (Inspired by split PORT [Avatar] FOLIO layout) -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-stage">
+        <div class="hero-spotlight" aria-hidden="true"></div>
+        <div class="hero-wordmark" aria-hidden="true">
+          <span class="wm-left" id="wmLeft">PORT</span>
+          <span class="wm-right" id="wmRight">FOLIO</span>
+        </div>
+
+        <div class="hero-avatar-wrap" id="heroAvatarWrap">
+          <img id="heroAvatar" src="assets/hero-avatar.png" alt="Ilustrasi karakter 3D portofolio" class="hero-avatar" />
+        </div>
+
+        <div class="hero-meta">
+          <span class="hero-role" id="roleLeft">ILLUSTRATOR</span>
+          <span class="hero-role" id="roleRight">GRAPHIC DESIGNER</span>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-tagline" id="heroTagline"></p>
+        <div class="hero-actions">
+          <a href="#content" class="btn-primary">Jelajahi Karya</a>
+          <a href="#contact" class="btn-ghost">Hubungi Saya</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTION -->
+    <section id="intro" class="section reveal">
+      <div class="container">
+        <div class="section-header-inline">
+          <span class="section-kicker">00 / PROFILE</span>
+          <h2 class="display-title">INTRODUCTION</h2>
+        </div>
+
+        <div class="intro-bento">
+          <!-- Left: Photo & Bio -->
+          <div class="card intro-photo-card">
+            <div class="photo-frame">
+              <img id="profilePhoto" src="assets/profile-photo.png" alt="Foto profil" />
+            </div>
+            <div class="intro-bio">
+              <span class="greeting-pill" id="introGreeting">HELLO!</span>
+              <p id="introBio"></p>
+            </div>
+          </div>
+
+          <!-- Middle: Contact, Education, Software -->
+          <div class="intro-mid-col">
+            <div class="card info-card">
+              <h3>CONTACT</h3>
+              <ul class="contact-list" id="introContactList"></ul>
+            </div>
+
+            <div class="card info-card">
+              <h3>EDUCATION</h3>
+              <div id="introEducation"></div>
+            </div>
+
+            <div class="card info-card">
+              <h3>SOFTWARE</h3>
+              <div class="software-grid" id="introSoftware"></div>
+            </div>
+          </div>
+
+          <!-- Right: Experience -->
+          <div class="card experience-card">
+            <div class="exp-head">
+              <h3>EXPERIENCE</h3>
+              <span class="exp-badge">Journey</span>
+            </div>
+            <div class="timeline" id="introExperience"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TABLE OF CONTENTS (01–05) -->
+    <section id="content" class="section reveal">
+      <div class="container">
+        <div class="toc-wrapper card">
+          <h2 class="display-title toc-title">CONTENT</h2>
+          <div class="toc-grid" id="tocGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ILLUSTRATION -->
+    <section id="illustration" class="section reveal">
+      <div class="container">
+        <div class="split-header">
+          <h2 class="display-title" id="illusTitle">ILLUSTRATION</h2>
+          <p class="section-desc" id="illusDesc"></p>
+        </div>
+        <div class="illus-grid" id="illusGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. TIPOGRAFI -->
+    <section id="typography" class="section reveal">
+      <div class="container">
+        <div class="typo-layout">
+          <div class="typo-intro">
+            <span class="section-kicker">02 / LETTERING</span>
+            <h2 class="display-title" id="typoTitle">TIPOGRAFI</h2>
+            <p class="section-desc" id="typoDesc"></p>
+            <div class="typo-note">
+              Klik poster atau gunakan tombol <strong>Edit</strong> untuk mengganti teks tipografi kapan saja.
+            </div>
+          </div>
+          <div class="typo-grid" id="typoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BOOK COVER -->
+    <section id="book-cover" class="section reveal">
+      <div class="container">
+        <div class="feature-showcase card">
+          <div class="feature-media" data-lightbox-target="book">
+            <img id="bookImage" src="assets/book-mockup.png" alt="Mockup cover buku" />
+            <span class="media-badge">View Full</span>
+          </div>
+          <div class="feature-body">
+            <span class="section-kicker">03 / EDITORIAL</span>
+            <h2 class="display-title" id="bookTitle">BOOK COVER</h2>
+            <h4 class="feature-sub" id="bookSubtitle"></h4>
+            <p class="section-desc" id="bookDesc"></p>
+            <div class="tag-row" id="bookTags"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DIGITAL IMAGING -->
+    <section id="digital-imaging" class="section reveal">
+      <div class="container">
+        <div class="feature-showcase feature-reverse card">
+          <div class="feature-body">
+            <span class="section-kicker">04 / MANIPULATION</span>
+            <h2 class="display-title" id="imagingTitle">DIGITAL IMAGING</h2>
+            <h4 class="feature-sub" id="imagingSubtitle"></h4>
+            <p class="section-desc" id="imagingDesc"></p>
+            <div class="tag-row" id="imagingTags"></div>
+          </div>
+          <div class="feature-media" data-lightbox-target="imaging">
+            <img id="imagingImage" src="assets/digital-imaging.png" alt="Karya digital imaging" />
+            <span class="media-badge">View Full</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. OTHER PROJECTS DIVIDER & BENTO -->
+    <section id="other-projects" class="section reveal">
+      <div class="container">
+        <div class="other-banner card">
+          <span class="section-kicker">05 / ARCHIVE</span>
+          <h2 class="display-title other-title" id="otherTitle">OTHER PROJECTS</h2>
+          <p class="section-desc" id="otherDesc"></p>
+        </div>
+
+        <div class="projects-grid" id="otherProjectsGrid"></div>
+
+        <!-- Instagram Feed Design Showcase -->
+        <div class="feed-showcase card">
+          <div class="feed-info">
+            <span class="section-kicker" id="feedCategory">FEED DESIGN</span>
+            <h3 class="feed-title" id="feedTitle">Instagram Feed &amp; Internship</h3>
+            <p class="section-desc" id="feedDesc"></p>
+            <div class="feed-handle-pill" id="feedHandle">@fadjri.design</div>
+          </div>
+          <div class="phone-mockup" aria-label="Mockup Instagram Feed">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <span class="phone-avatar"></span>
+              <div>
+                <strong id="phoneHandle">@fadjri.design</strong>
+                <small>Graphic Designer</small>
+              </div>
+            </div>
+            <div class="phone-grid" id="phoneFeedGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT / FOOTER -->
+    <footer id="contact" class="section contact-footer reveal">
+      <div class="container">
+        <div class="cta-card">
+          <span class="section-kicker">LET'S COLLABORATE</span>
+          <h2 class="cta-title" id="footerTitle">Let's Create Something Cool.</h2>
+          <p class="cta-sub" id="footerSubtitle"></p>
+          <div class="cta-actions">
+            <a id="footerEmailLink" href="mailto:halo@fadjri.design" class="btn-primary">Kirim Email</a>
+            <button type="button" class="btn-ghost" id="copyEmailBtn">Salin Email</button>
+          </div>
+          <div class="footer-meta">
+            <span id="footerCopyright">© 2026 Fadjri. Built with curiosity.</span>
+            <div class="footer-links" id="footerLinks"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Edit Button -->
+  <button type="button" class="fab-edit" id="openEditorFab" aria-label="Buka Editor Konten">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>Edit Konten</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Content Editor Slide-over Drawer -->
+  <div class="editor-backdrop" id="editorBackdrop" aria-hidden="true"></div>
+  <aside class="editor-drawer" id="editorDrawer" aria-label="Editor Konten Portofolio" aria-hidden="true">
+    <div class="editor-header">
+      <div>
+        <h3>Edit Portofolio</h3>
+        <p>Perubahan langsung tampil &amp; tersimpan di browser ini.</p>
+      </div>
+      <button type="button" class="editor-close" id="closeEditorBtn" aria-label="Tutup editor">&times;</button>
+    </div>
+
+    <div class="editor-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="profile">Profil</button>
+      <button type="button" class="tab-btn" data-tab="experience">Pengalaman</button>
+      <button type="button" class="tab-btn" data-tab="typography">Tipografi</button>
+      <button type="button" class="tab-btn" data-tab="projects">Projek</button>
+      <button type="button" class="tab-btn" data-tab="export">Simpan JSON</button>
+    </div>
+
+    <div class="editor-body" id="editorBody">
+      <!-- Dynamic editor forms rendered by js/app.js -->
+    </div>
+
+    <div class="editor-footer">
+      <button type="button" class="btn-ghost btn-sm" id="resetDataBtn">Reset Default</button>
+      <button type="button" class="btn-primary btn-sm" id="downloadJsonBtn">Export JSON</button>
+    </div>
+  </aside>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
