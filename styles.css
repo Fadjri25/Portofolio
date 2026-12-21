@@ -254,14 +254,14 @@ button {
   pointer-events: none;
 }
 
-/* Transparent cutout character in center foreground */
+/* Transparent cutout portrait in center foreground (enlarged + shadow) */
 .hero-subject-wrap {
   position: absolute;
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
   z-index: 3;
-  height: clamp(460px, 84vh, 780px);
+  height: clamp(500px, 90vh, 880px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -274,7 +274,10 @@ button {
   width: auto;
   max-width: none;
   object-fit: contain;
-  filter: drop-shadow(0 20px 55px rgba(0, 0, 0, 0.8));
+  filter:
+    drop-shadow(0 18px 42px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 28px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 6px 26px rgba(217, 30, 39, 0.2));
 }
 
 .hero-bottom-fade {
@@ -1184,8 +1187,8 @@ button {
     font-size: 21.5vw;
   }
   .hero-subject-wrap {
-    height: 54vh;
-    left: 62%;
+    height: 62vh;
+    left: 60%;
   }
   .hero-left {
     max-width: 240px;

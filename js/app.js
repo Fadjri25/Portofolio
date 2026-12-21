@@ -2,7 +2,7 @@
 // FADJRI PORTFOLIO — RENDERER & LIVE EDITOR
 // ============================================
 
-const STORAGE_KEY = 'fadjri_portfolio_v3';
+const STORAGE_KEY = 'fadjri_portfolio_v4';
 
 const DEFAULT_DATA = {
   brand: {
@@ -16,7 +16,7 @@ const DEFAULT_DATA = {
     heroDesc: 'Merancang ilustrasi, tipografi, dan identitas visual yang tegas, modern, dan terasa dekat dengan audiens.',
     location: 'BASED IN INDONESIA',
     quote: 'Turning ideas into bold visual experiences.',
-    avatarImage: 'assets/hero-avatar-cutout.png',
+    avatarImage: 'assets/hero-portrait-cutout.png',
     stats: [
       { num: '3+', label: 'YEARS EXPERIENCE' },
       { num: '40+', label: 'PROJECTS COMPLETED' },
