@@ -1,16 +1,27 @@
 // ============================================
-// FADJRI PORTFOLIO — CLEAN RENDERER & EDITOR
+// FADJRI PORTFOLIO — RENDERER & LIVE EDITOR
 // ============================================
 
-const STORAGE_KEY = 'fadjri_portfolio_v2';
+const STORAGE_KEY = 'fadjri_portfolio_v3';
 
 const DEFAULT_DATA = {
   brand: {
-    wordmarkLeft: 'PORT',
-    wordmarkRight: 'FOLIO',
-    roleLeft: 'Illustrator',
-    roleRight: 'Graphic Designer',
-    avatarImage: 'assets/hero-avatar.jpg',
+    wordmark: 'PORTFOLIO',
+    topRole1: 'ILLUSTRATOR',
+    topRole2: 'GRAPHIC DESIGNER',
+    availability: 'AVAILABLE FOR FREELANCE',
+    greeting: "Hello, I'm",
+    heroName: 'FADJRI',
+    heroSubtitle: 'ILLUSTRATOR &\nGRAPHIC DESIGNER',
+    heroDesc: 'Merancang ilustrasi, tipografi, dan identitas visual yang tegas, modern, dan terasa dekat dengan audiens.',
+    location: 'BASED IN INDONESIA',
+    quote: 'Turning ideas into bold visual experiences.',
+    avatarImage: 'assets/hero-avatar-cutout.png',
+    stats: [
+      { num: '3+', label: 'YEARS EXPERIENCE' },
+      { num: '40+', label: 'PROJECTS COMPLETED' },
+      { num: '20+', label: 'HAPPY CLIENTS' }
+    ],
     footerTitle: 'Mari berkarya bersama.',
     footerSubtitle: 'Terbuka untuk freelance, kolaborasi ilustrasi, dan kebutuhan desain grafis lainnya.'
   },
@@ -81,7 +92,7 @@ const DEFAULT_DATA = {
   ],
   typography: [
     { kicker: 'Sekarang', main: 'AJA!', sub: 'Jangan besok.', theme: 'cream' },
-    { kicker: 'Kopi &', main: 'OTAK', sub: 'Ide mengalir pelan.', theme: 'dark' }
+    { kicker: 'Kopi &', main: 'OTAK', sub: 'Ide mengalir pelan.', theme: 'red' }
   ]
 };
 
@@ -133,13 +144,31 @@ async function loadData() {
 }
 
 function renderAll() {
-  document.title = `${state.intro.name} — ${state.brand.roleLeft} & ${state.brand.roleRight}`;
-  $('#navBrandName').textContent = state.intro.name;
-  $('#wmLeft').textContent = state.brand.wordmarkLeft;
-  $('#wmRight').textContent = state.brand.wordmarkRight;
-  $('#roleLeft').textContent = state.brand.roleLeft;
-  $('#roleRight').textContent = state.brand.roleRight;
-  $('#heroAvatar').src = state.brand.avatarImage;
+  const b = state.brand;
+  document.title = `${state.intro.name} — ${b.topRole1} & ${b.topRole2}`;
+
+  // Top bar & Hero poster
+  $('#topRole1').textContent = b.topRole1;
+  $('#topRole2').textContent = b.topRole2;
+  $('#availabilityText').textContent = b.availability;
+  $('#heroWordmark').textContent = b.wordmark;
+  $('#heroGreeting').textContent = b.greeting;
+  $('#heroName').innerHTML = esc(b.heroName).replaceAll('\n', '<br />');
+  $('#heroSubtitle').innerHTML = esc(b.heroSubtitle).replaceAll('\n', '<br />');
+  $('#heroDesc').textContent = b.heroDesc;
+  $('#heroLocation').textContent = b.location;
+  $('#heroQuote').textContent = b.quote;
+  $('#heroAvatar').src = b.avatarImage;
+
+  $('#heroStats').innerHTML = (b.stats || [])
+    .map(
+      (st) => `
+      <div class="stat-row">
+        <span class="stat-num">${esc(st.num)}</span>
+        <span class="stat-label">${esc(st.label)}</span>
+      </div>`
+    )
+    .join('');
 
   // About
   $('#profilePhoto').src = state.intro.profilePhoto;
@@ -165,7 +194,7 @@ function renderAll() {
     )
     .join('');
 
-  // Filters
+  // Filters & works
   const categories = ['Semua', ...new Set(state.works.map((w) => w.category))];
   if (!categories.includes(activeFilter)) activeFilter = 'Semua';
 
@@ -180,13 +209,13 @@ function renderAll() {
     btn.onclick = () => {
       activeFilter = btn.dataset.cat;
       renderWorkGrid();
-      $$('.filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === activeFilter));
+      $$('.filter-btn').forEach((el) => el.classList.toggle('active', el.dataset.cat === activeFilter));
     };
   });
 
   renderWorkGrid();
 
-  // Typography strip (2 clean posters)
+  // Typography strip
   $('#typoStrip').innerHTML = (state.typography || [])
     .map(
       (p) => `
@@ -199,8 +228,8 @@ function renderAll() {
     .join('');
 
   // Footer
-  $('#footerTitle').textContent = state.brand.footerTitle;
-  $('#footerSubtitle').textContent = state.brand.footerSubtitle;
+  $('#footerTitle').textContent = b.footerTitle;
+  $('#footerSubtitle').textContent = b.footerSubtitle;
   const email = state.intro.contact?.email || '';
   $('#footerEmailLink').textContent = email;
   $('#footerEmailLink').href = `mailto:${email}`;
@@ -235,10 +264,7 @@ function renderWorkGrid() {
     .join('');
 
   $$('.work-card').forEach((card) => {
-    card.onclick = () => {
-      const w = state.works[Number(card.dataset.idx)];
-      openLightbox(w);
-    };
+    card.onclick = () => openLightbox(state.works[Number(card.dataset.idx)]);
   });
 }
 
@@ -296,30 +322,35 @@ function renderTab(tab) {
 
   if (tab === 'profile') {
     body.innerHTML = `
-      <div class="field"><label>Nama</label><input data-path="intro.name" value="${esc(state.intro.name)}" /></div>
-      <div class="field"><label>Wordmark Kiri / Kanan</label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <input data-path="brand.wordmarkLeft" value="${esc(state.brand.wordmarkLeft)}" />
-          <input data-path="brand.wordmarkRight" value="${esc(state.brand.wordmarkRight)}" />
-        </div>
-      </div>
-      <div class="field"><label>Profesi Kiri / Kanan</label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <input data-path="brand.roleLeft" value="${esc(state.brand.roleLeft)}" />
-          <input data-path="brand.roleRight" value="${esc(state.brand.roleRight)}" />
-        </div>
-      </div>
-      <div class="field"><label>Avatar Hero</label>
+      <div class="field"><label>Teks Besar Belakang</label><input data-path="brand.wordmark" value="${esc(state.brand.wordmark)}" /></div>
+      <div class="field"><label>Sapaan Hero</label><input data-path="brand.greeting" value="${esc(state.brand.greeting)}" /></div>
+      <div class="field"><label>Nama Besar Hero (Enter untuk 2 baris)</label><textarea data-path="brand.heroName" style="min-height:54px">${esc(state.brand.heroName)}</textarea></div>
+      <div class="field"><label>Subjudul Merah</label><textarea data-path="brand.heroSubtitle" style="min-height:54px">${esc(state.brand.heroSubtitle)}</textarea></div>
+      <div class="field"><label>Deskripsi Singkat Hero</label><textarea data-path="brand.heroDesc">${esc(state.brand.heroDesc)}</textarea></div>
+      <div class="field"><label>Lokasi</label><input data-path="brand.location" value="${esc(state.brand.location)}" /></div>
+      <div class="field"><label>Status Ketersediaan</label><input data-path="brand.availability" value="${esc(state.brand.availability)}" /></div>
+      <div class="field"><label>Quote Kanan</label><input data-path="brand.quote" value="${esc(state.brand.quote)}" /></div>
+      <div class="field"><label>Foto / Karakter Hero (PNG transparan disarankan)</label>
         <input data-path="brand.avatarImage" value="${esc(state.brand.avatarImage)}" />
-        <label class="upload-btn">Upload Gambar <input type="file" accept="image/*" hidden data-upload="brand.avatarImage" /></label>
+        <label class="upload-btn">Upload Gambar Hero <input type="file" accept="image/*" hidden data-upload="brand.avatarImage" /></label>
       </div>
-      <div class="field"><label>Foto Profil</label>
+      <div class="ed-item">
+        <div class="ed-item-head"><span>Statistik Kanan</span></div>
+        ${(state.brand.stats || [])
+          .map(
+            (st, i) => `
+          <div style="display:grid;grid-template-columns:80px 1fr;gap:8px">
+            <input data-stat="${i}" data-f="num" value="${esc(st.num)}" />
+            <input data-stat="${i}" data-f="label" value="${esc(st.label)}" />
+          </div>`
+          )
+          .join('')}
+      </div>
+      <div class="field"><label>Foto Profil (Tentang)</label>
         <input data-path="intro.profilePhoto" value="${esc(state.intro.profilePhoto)}" />
-        <label class="upload-btn">Upload Foto <input type="file" accept="image/*" hidden data-upload="intro.profilePhoto" /></label>
+        <label class="upload-btn">Upload Foto Profil <input type="file" accept="image/*" hidden data-upload="intro.profilePhoto" /></label>
       </div>
-      <div class="field"><label>Sapaan</label><input data-path="intro.greeting" value="${esc(state.intro.greeting)}" /></div>
-      <div class="field"><label>Bio</label><textarea data-path="intro.bio">${esc(state.intro.bio)}</textarea></div>
-      <div class="field"><label>Tools</label><input data-path="intro.tools" value="${esc(state.intro.tools)}" /></div>
+      <div class="field"><label>Bio Tentang</label><textarea data-path="intro.bio">${esc(state.intro.bio)}</textarea></div>
       <div class="field"><label>Email</label><input data-path="intro.contact.email" value="${esc(state.intro.contact.email)}" /></div>
       <div class="field"><label>Instagram</label><input data-path="intro.contact.instagram" value="${esc(state.intro.contact.instagram)}" /></div>
       <div class="field"><label>LinkedIn</label><input data-path="intro.contact.linkedin" value="${esc(state.intro.contact.linkedin)}" /></div>
@@ -372,6 +403,7 @@ function renderTab(tab) {
           <div class="field"><label>Tema</label>
             <select data-typo="${i}" data-f="theme">
               <option value="cream" ${p.theme === 'cream' ? 'selected' : ''}>Cream</option>
+              <option value="red" ${p.theme === 'red' ? 'selected' : ''}>Red</option>
               <option value="dark" ${p.theme === 'dark' ? 'selected' : ''}>Dark</option>
               <option value="amber" ${p.theme === 'amber' ? 'selected' : ''}>Amber</option>
               <option value="teal" ${p.theme === 'teal' ? 'selected' : ''}>Teal</option>
@@ -385,7 +417,7 @@ function renderTab(tab) {
     body.innerHTML = `
       <div class="ed-item">
         <p style="font-size:0.84rem;color:var(--ink-muted);line-height:1.6">
-          Untuk menyimpan permanen di GitHub Pages: klik <strong>Export JSON</strong>, lalu ganti file <code>data/portfolio-data.json</code> di repository dengan file tersebut dan commit.
+          Klik <strong>Export JSON</strong>, lalu ganti file <code>data/portfolio-data.json</code> di repository GitHub untuk menyimpan permanen bagi semua pengunjung.
         </p>
       </div>
       <label class="upload-btn" style="padding:11px">Import portfolio-data.json <input type="file" accept="application/json" hidden id="importJson" /></label>
@@ -402,6 +434,14 @@ function bindEditorEvents() {
   body.querySelectorAll('[data-path]').forEach((el) => {
     el.addEventListener('input', () => {
       setByPath(state, el.dataset.path, el.value);
+      persist();
+      renderAll();
+    });
+  });
+
+  body.querySelectorAll('[data-stat]').forEach((el) => {
+    el.addEventListener('input', () => {
+      state.brand.stats[Number(el.dataset.stat)][el.dataset.f] = el.value;
       persist();
       renderAll();
     });
@@ -556,8 +596,7 @@ function downloadJson() {
       'mousemove',
       (e) => {
         const x = (e.clientX / window.innerWidth - 0.5) * 14;
-        const y = (e.clientY / window.innerHeight - 0.5) * 8;
-        avatar.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        avatar.style.transform = `translate3d(calc(-50% + ${x}px), 0, 0)`;
       },
       { passive: true }
     );

@@ -1,10 +1,21 @@
 {
   "brand": {
-    "wordmarkLeft": "PORT",
-    "wordmarkRight": "FOLIO",
-    "roleLeft": "Illustrator",
-    "roleRight": "Graphic Designer",
-    "avatarImage": "assets/hero-avatar.jpg",
+    "wordmark": "PORTFOLIO",
+    "topRole1": "ILLUSTRATOR",
+    "topRole2": "GRAPHIC DESIGNER",
+    "availability": "AVAILABLE FOR FREELANCE",
+    "greeting": "Hello, I'm",
+    "heroName": "FADJRI",
+    "heroSubtitle": "ILLUSTRATOR &\nGRAPHIC DESIGNER",
+    "heroDesc": "Merancang ilustrasi, tipografi, dan identitas visual yang tegas, modern, dan terasa dekat dengan audiens.",
+    "location": "BASED IN INDONESIA",
+    "quote": "Turning ideas into bold visual experiences.",
+    "avatarImage": "assets/hero-avatar-cutout.png",
+    "stats": [
+      { "num": "3+", "label": "YEARS EXPERIENCE" },
+      { "num": "40+", "label": "PROJECTS COMPLETED" },
+      { "num": "20+", "label": "HAPPY CLIENTS" }
+    ],
     "footerTitle": "Mari berkarya bersama.",
     "footerSubtitle": "Terbuka untuk freelance, kolaborasi ilustrasi, dan kebutuhan desain grafis lainnya."
   },
@@ -96,7 +107,7 @@
       "kicker": "Kopi &",
       "main": "OTAK",
       "sub": "Ide mengalir pelan.",
-      "theme": "dark"
+      "theme": "red"
     }
   ]
 }
